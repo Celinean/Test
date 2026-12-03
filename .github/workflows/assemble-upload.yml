@@ -1,0 +1,32 @@
+name: assemble-upload
+on:
+  push:
+    paths:
+      - '.parts/**'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble parts into final file
+        run: |
+          if [ ! -d .parts ]; then
+            echo "No .parts directory; nothing to do."
+            exit 0
+          fi
+          mapfile -t files < <(ls .parts/p*/*.bin 2>/dev/null | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No part files; nothing to do."
+            exit 0
+          fi
+          out='iOA SaaS _测试用例.docx'
+          cat "${files[@]}" > "$out"
+          echo "Assembled ${#files[@]} parts -> $out ($(stat -c%s "$out") bytes)"
+          rm -rf .parts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Assemble uploaded file from chunked parts'
+          git push origin HEAD:${GITHUB_REF_NAME}
