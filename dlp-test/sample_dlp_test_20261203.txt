@@ -1,0 +1,12 @@
+DLP validation sample file (AI-generated, non-sensitive)
+
+This file is generated placeholder content used solely to verify whether
+an enterprise DLP / web gateway control blocks uploads performed by a
+plain HTTPS API client (GitHub Contents API) differently from uploads
+performed by git.exe.
+
+No real business data, credentials, or personal information is contained
+in this document.
+
+Timestamp: 2026-12-03
+Purpose: authorized security control validation
